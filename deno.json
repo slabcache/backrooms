@@ -1,0 +1,19 @@
+{
+  "importMap": "./import_map.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "jsxImportSource": "preact"
+  },
+  "tasks": {
+    "build": "deno run --allow-read --allow-write --allow-env --allow-net --allow-run server/build_once.ts",
+    "start": "deno run --allow-net --allow-read --allow-write --allow-env server/server.ts",
+    "dev": "deno run --allow-net --allow-read --allow-write --allow-env --allow-run server/dev.ts"
+  },
+  "fmt": {
+    "semiColons": true,
+    "singleQuote": true,
+    "exclude": [
+      "./build/"
+    ]
+  }
+}
