@@ -39,6 +39,10 @@ export const generate_pillar_rooms_grid: RoomGenerator = (
       config.pillar_spacing_range[1],
     );
 
+    const is_cross_style_enabled =
+      pillar_spacing > 3 &&
+      random() < config.pillar_room_cross_style_chance;
+
     for (
       let row = y;
       row < y + room_height && row < num_rows;
@@ -50,6 +54,12 @@ export const generate_pillar_rooms_grid: RoomGenerator = (
         col += pillar_spacing
       ) {
         grid[row][col] = false;
+        if (is_cross_style_enabled) {
+          if (grid[row + 1]?.[col] !== undefined) grid[row + 1][col] = false;
+          if (grid[row - 1]?.[col] !== undefined) grid[row - 1][col] = false;
+          if (grid[row][col + 1] !== undefined) grid[row][col + 1] = false;
+          if (grid[row][col - 1] !== undefined) grid[row][col - 1] = false;
+        }
       }
     }
   }

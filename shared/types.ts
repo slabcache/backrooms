@@ -3,7 +3,7 @@ export type CanvasContext =
   | OffscreenCanvasRenderingContext2D;
 
 export type Point = [number, number];
-export type IntRange = readonly [number, number];
+export type IntegerRange = readonly [number, number];
 
 export type Surface = {
   canvas: HTMLCanvasElement | OffscreenCanvas;
@@ -34,13 +34,14 @@ export type BackroomsConfig = {
   stop_collision_probability: number;
   num_rooms: number;
   room_spawn_chance: number;
-  room_width_range: IntRange;
-  room_height_range: IntRange;
+  room_width_range: IntegerRange;
+  room_height_range: IntegerRange;
   num_pillar_rooms: number;
   pillar_room_spawn_chance: number;
-  pillar_room_width_range: IntRange;
-  pillar_room_height_range: IntRange;
-  pillar_spacing_range: IntRange;
+  pillar_room_width_range: IntegerRange;
+  pillar_room_height_range: IntegerRange;
+  pillar_room_cross_style_chance: number,
+  pillar_spacing_range: IntegerRange;
   num_custom_rooms: number;
   custom_room_spawn_chance: number;
   min_num_sides: number;

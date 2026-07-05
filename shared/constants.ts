@@ -28,7 +28,7 @@ export const DEFAULT_CONFIG: BackroomsConfig = {
   screen_height: 1440,
   cell_size: 8,
   maze_fill_percentage: 0.8,
-  num_mazes: 80,
+  num_mazes: 90,
   stop_collision_probability: 0.5,
 
   num_rooms: 1,
@@ -40,7 +40,8 @@ export const DEFAULT_CONFIG: BackroomsConfig = {
   pillar_room_spawn_chance: 0.01,
   pillar_room_width_range: [16, 48],
   pillar_room_height_range: [16, 48],
-  pillar_spacing_range: [2, 7],
+  pillar_room_cross_style_chance: 0.3,
+  pillar_spacing_range: [2, 9],
 
   num_custom_rooms: 1,
   custom_room_spawn_chance: 0.2,

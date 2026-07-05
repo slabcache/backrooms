@@ -12,15 +12,16 @@ import { create_random, hash_2d } from '@shared/lib/seed.ts';
 import { random_choice, random_int } from '@shared/lib/random.ts';
 
 // ---------------------------------------------------------------------------
-// All the custom room generators should go into the GENERATORS array
+// All the custom room generators should go into the GENERATORS array.
+// Order of the loading matters. Some generators may override others.
 // ---------------------------------------------------------------------------
 
 import { generate_pillar_rooms_grid } from '@shared/generator/rooms/pillar_room.ts';
 import { generate_custom_rooms_grid } from '@shared/generator/rooms/custom_room.ts';
 
 const GENERATORS = [
-  generate_pillar_rooms_grid,
   generate_custom_rooms_grid,
+  generate_pillar_rooms_grid,
 ];
 
 const generate_maze_grid = (
@@ -198,8 +199,8 @@ export const create_backrooms_world = (
     );
 
     const random = create_random(hash_2d(seed, chunk_x, chunk_y));
-    populate_grid(grid, random, config);
     carve_border_openings(grid, chunk_x, chunk_y, seed, config);
+    populate_grid(grid, random, config);
 
     chunks.set(key, grid);
     return grid;
